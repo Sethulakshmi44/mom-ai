@@ -1,0 +1,44 @@
+# ==== System Files ====
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# ==== Node.js/Backend ====
+node_modules/
+npm-debug.log
+yarn-error.log
+.env
+.env.local
+dist/
+*.tmp
+*.log
+
+# ==== Angular/Frontend ====
+dist/
+.tmp/
+*.js.map
+*.css.map
+.cache/
+bower_components/
+
+# ==== Rasa/Chatbot ====
+.rasa/
+models/
+__pycache__/
+*.py[cod]
+*.pickle
+
+# ==== IDE/Editor ====
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ==== OS Generated ====
+ehthumbs.db
+Icon?
+[Tt]humbs.db

@@ -1,0 +1,16 @@
+<div class="module-container">
+  <h1>Symptoms Tracker 🩺</h1>
+
+  <form (ngSubmit)="addSymptom()" #symptomForm="ngForm">
+    <input [(ngModel)]="symptom" name="symptom" placeholder="Symptom name" required />
+    <input [(ngModel)]="date" name="date" type="date" required />
+    <button type="submit" [disabled]="!symptomForm.valid">Add</button>
+  </form>
+
+  <ul>
+    <li *ngFor="let s of symptoms">
+      {{ s.date }} - {{ s.name }}
+      <button (click)="deleteSymptom(s._id)">❌</button>
+    </li>
+  </ul>
+</div>

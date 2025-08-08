@@ -1,0 +1,80 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - mood_great
+  - mood_unhappy
+  - bot_challenge
+  - ask_help
+  - ask_tips
+  - user_sad
+  - intent-notify-family
+  - confirm_notify_family
+  - decline_notify_family
+
+responses:
+  utter_greet:
+    - text: "Hello! I'm here to support you. How are you feeling today?"
+
+  utter_cheer_up:
+    - text: "Here is something to cheer you up:"
+      image: "https://i.imgur.com/nGF1K8f.jpg"
+
+  utter_did_that_help:
+    - text: "Did that help you?"
+
+  utter_happy:
+    - text: "Great, carry on!"
+
+  utter_goodbye:
+    - text: "Bye"
+
+  utter_iamabot:
+    - text: "I am a bot, powered by Rasa."
+
+  utter_mood_unhappy:
+    - text: "I'm really sorry you're feeling this way. You're not alone. Would you like me to notify a family member?"
+
+  utter_ask_help:
+    - text: "Help is always here. Do you want to talk to someone or get a self-care tip?"
+
+  utter_ask_tips:
+    - text: "Try to rest when your baby sleeps, talk to a friend, and take deep breaths. Want me to send you a reminder?"
+
+  utter_offer_family_notify:
+    - text: "It sounds like you're really struggling. Would you like me to notify your family?"
+
+  utter_self_care_tips:
+    - text: "Try to rest when your baby sleeps, talk to a friend, and take deep breaths."
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
+
+slots:
+  email:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_text
+
+  last_sentiment:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_text
+
+  last_notified:
+    type: bool
+    influence_conversation: false
+    mappings:
+      - type: from_text
+
+actions:
+  - action_check_sentiment
+  - action_notify_family_contact
+  - action_check_sentiment_and_notify
+  - action_notify_family

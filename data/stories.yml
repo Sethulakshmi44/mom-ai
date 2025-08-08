@@ -1,0 +1,25 @@
+version: "3.1"
+
+stories:
+
+- story: greet path
+  steps:
+    - intent: greet
+    - action: utter_greet
+
+- story: happy path
+  steps:
+    - intent: mood_great
+    - action: utter_happy
+
+- story: ask for help
+  steps:
+    - intent: ask_help
+    - action: utter_ask_help
+
+- story: ask for tips
+  steps:
+    - intent: ask_tips
+    - action: utter_ask_tips
+
+# No more sad path conflicts — sentiment rules will decide the flow

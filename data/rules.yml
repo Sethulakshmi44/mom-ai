@@ -1,0 +1,66 @@
+version: "3.1"
+
+rules:
+
+- rule: Say goodbye anytime the user says goodbye
+  steps:
+    - intent: goodbye
+    - action: utter_goodbye
+
+- rule: Say 'I am a bot' anytime the user challenges
+  steps:
+    - intent: bot_challenge
+    - action: utter_iamabot
+
+# Always check sentiment when user expresses sadness
+- rule: Check sentiment when mood is unhappy
+  steps:
+    - intent: mood_unhappy
+    - action: action_check_sentiment
+
+- rule: Check sentiment when user says they are sad
+  steps:
+    - intent: user_sad
+    - action: action_check_sentiment
+
+# If sentiment is very negative → notify family
+- rule: Notify family if extreme negative sentiment
+  condition:
+    - slot_was_set:
+        - last_sentiment: "very_negative"
+  steps:
+    - action: action_notify_family
+
+# If sentiment is negative but not extreme → offer help
+- rule: Offer support if negative sentiment
+  condition:
+    - slot_was_set:
+        - last_sentiment: "negative"
+  steps:
+    - action: utter_mood_unhappy
+
+# If sentiment is neutral/positive → cheer up
+- rule: Cheer up if mild sadness
+  condition:
+    - slot_was_set:
+        - last_sentiment: "mild_negative"
+  steps:
+    - action: utter_cheer_up
+
+# Handle direct notify-family request
+- rule: User requests to notify family
+  steps:
+    - intent: intent-notify-family
+    - action: action_check_sentiment_and_notify
+
+# If user accepts family notification
+- rule: Confirm notify family
+  steps:
+    - intent: confirm_notify_family
+    - action: action_notify_family_contact
+
+# If user declines family notification
+- rule: Decline notify family
+  steps:
+    - intent: decline_notify_family
+    - action: utter_self_care_tips

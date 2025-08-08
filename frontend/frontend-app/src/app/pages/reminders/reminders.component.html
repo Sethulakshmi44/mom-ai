@@ -1,0 +1,15 @@
+<div class="module-container">
+  <h1>Reminders ⏰</h1>
+
+  <form (ngSubmit)="addReminder()" #reminderForm="ngForm">
+    <input [(ngModel)]="newReminder" name="reminder" placeholder="Enter reminder" required />
+    <button type="submit" [disabled]="!reminderForm.valid">Add</button>
+  </form>
+
+  <ul>
+    <li *ngFor="let reminder of reminders">
+      {{ reminder.text }}
+      <button (click)="deleteReminder(reminder._id)">❌</button>
+    </li>
+  </ul>
+</div>

@@ -1,0 +1,142 @@
+version: "3.1"
+
+nlu:
+
+# Greet
+- intent: greet
+  examples: |
+    - hey
+    - hello
+    - hi
+    - good morning
+    - good evening
+    - hey there
+    - hi there
+
+# Goodbye
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you later
+    - talk to you later
+    - catch you later
+
+# Affirm
+- intent: affirm
+  examples: |
+    - yes
+    - indeed
+    - of course
+    - that sounds good
+    - correct
+
+# Deny
+- intent: deny
+  examples: |
+    - no
+    - never
+    - I don't think so
+    - don't like that
+    - no way
+    - not really
+
+# Mood great
+- intent: mood_great
+  examples: |
+    - perfect
+    - great
+    - amazing
+    - feeling like a king
+    - wonderful
+    - I am feeling very good
+    - I am great
+    - I am amazing
+    - I am going to save the world
+    - super stoked
+    - extremely good
+    - so so perfect
+    - so good
+    - so perfect
+
+# Mood unhappy
+- intent: mood_unhappy
+  examples: |
+    - my day was horrible
+    - I am sad
+    - I don't feel very well
+    - I am disappointed
+    - I am feeling down
+    - super sad
+    - unhappy
+    - not good
+    - not very good
+    - extremly sad
+    - so sad
+    - bad mood
+    - not okay
+    - feeling low
+
+# Bot challenge
+- intent: bot_challenge
+  examples: |
+    - are you a bot?
+    - are you a human?
+    - am I talking to a bot?
+    - am I talking to a human?
+
+# Ask for help
+- intent: ask_help
+  examples: |
+    - I need help
+    - Can you help me?
+    - please help
+    - I need some support
+    - help me
+
+# Ask for tips
+- intent: ask_tips
+  examples: |
+    - Give me some tips
+    - I need parenting tips
+    - any advice?
+    - can you give me some suggestions?
+    - how can I handle this?
+
+# User is sad (NEW)
+- intent: user_sad
+  examples: |
+    - I'm sad
+    - feeling low
+    - I'm upset
+    - I'm not okay
+    - I feel down
+    - I feel blue
+    - I feel miserable
+    - I'm in a bad mood
+    - I'm feeling hopeless
+    - I can't stop crying
+
+# Confirm notifying family (NEW)
+- intent: confirm_notify_family
+  examples: |
+    - Yes, please tell them
+    - Yes, let them know
+    - Please contact my family
+    - Notify them
+    - I want you to tell my family
+    - Sure, contact them
+    - Okay, let them know
+    - Go ahead and notify them
+
+# Decline notifying family (NEW)
+- intent: decline_notify_family
+  examples: |
+    - No, don't tell them
+    - No, I don't want that
+    - Please don't
+    - I'd rather not
+    - Don't notify them
+    - I don't want you to tell my family
+    - Not now
+    - No thanks
